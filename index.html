@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Undangan Pernikahan — Nindya & Rony</title>
+
+  <!-- Google Fonts: modern + aksara Jawa -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Noto+Sans+Javanese&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#FFF9F2;
+      --accent:#6B2E12; /* cokelat tua (Jawa batik vibe) */
+      --gold:#D4A857;
+      --muted:#8B6B56;
+      --glass: rgba(255,255,255,0.6);
+    }
+
+    html,body{height:100%; margin:0; font-family:"Poppins",system-ui, sans-serif; background:var(--bg); color:var(--accent);}
+    .wrap{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+      box-sizing:border-box;
+    }
+
+    .card{
+      width:100%;
+      max-width:980px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.95) 100%);
+      border-radius:20px;
+      box-shadow: 0 10px 30px rgba(107,46,18,0.12);
+      overflow:hidden;
+      position:relative;
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:0;
+      align-items:stretch;
+    }
+
+    /* Left: main content */
+    .main{
+      padding:48px 40px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .logo-sigil{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-bottom:18px;
+      opacity:0; transform:translateY(-12px);
+      animation:fadeInUp 800ms ease forwards 400ms;
+    }
+    .sigil{
+      width:64px; height:64px; border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),#4b1d0f);
+      display:grid; place-items:center; color:var(--gold); font-family:"Noto Sans Javanese";
+      box-shadow:0 6px 18px rgba(107,46,18,0.18);
+      font-size:28px;
+    }
+    .host{
+      color:var(--muted); font-size:14px;
+    }
+
+    h1{
+      margin:8px 0 6px 0; font-size:28px; letter-spacing:0.2px; color:var(--accent);
+      opacity:0; transform:translateY(12px);
+      animation:fadeInUp 700ms ease forwards 700ms;
+    }
+    .names{
+      font-weight:600; font-size:22px; color:var(--accent);
+    }
+    .meta{
+      margin-top:12px; color:var(--muted); font-size:15px;
+      opacity:0; transform:translateY(12px);
+      animation:fadeInUp 700ms ease forwards 900ms;
+    }
+
+    .cta-row{
+      margin-top:26px; display:flex; gap:12px; align-items:center;
+      opacity:0; transform:translateY(12px);
+      animation:fadeInUp 700ms ease forwards 1100ms;
+    }
+
+    .btn{
+      background:var(--accent);
+      color:white;
+      border:none;
+      padding:12px 18px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:600;
+      box-shadow: 0 6px 18px rgba(107,46,18,0.16);
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .btn:active{ transform:translateY(1px) scale(.998); }
+    .btn.secondary{
+      background:transparent; color:var(--accent); border:1px solid rgba(107,46,18,0.08);
+    }
+
+    /* Right: sidebar with motif + details */
+    .aside{
+      padding:28px;
+      background:
+        linear-gradient(180deg, rgba(212,168,87,0.06), rgba(212,168,87,0.03));
+      display:flex; flex-direction:column; gap:18px; align-items:center; justify-content:center;
+      position:relative;
+    }
+
+    .motif-wrap{ width:100%; max-width:320px; }
+    .motif{
+      width:100%; height:auto; display:block;
+      filter: drop-shadow(0 8px 24px rgba(107,46,18,0.12));
+      opacity:0; transform:translateY(24px) scale(.98);
+      animation:motifIn 900ms cubic-bezier(.2,.9,.3,1) forwards 1200ms;
+    }
+
+    .detail{
+      margin-top:6px; color:var(--muted); font-size:14px; text-align:center;
+    }
+
+    footer.note{
+      font-size:12px; color:var(--muted); text-align:center; margin-top:10px;
+    }
+
+    /* floating petals */
+    .petal{
+      position:absolute; width:22px; height:22px; background:radial-gradient(circle at 30% 20%, #fff7f0, #ffdeda);
+      border-radius:40% 60% 50% 50%;
+      transform-origin:center;
+      opacity:0.9; pointer-events:none;
+      filter: drop-shadow(0 6px 14px rgba(107,46,18,0.08));
+    }
+
+    /* animations */
+    @keyframes fadeInUp {
+      to { opacity:1; transform:none; }
+    }
+    @keyframes motifIn{
+      to { opacity:1; transform:none; }
+    }
+    @keyframes floatUp{
+      from { transform: translateY(0) rotate(0) translateX(0); opacity:1; }
+      to { transform: translateY(-220px) rotate(40deg) translateX(60px); opacity:0; }
+    }
+
+    /* gunungan stroke animation */
+    .gunungan path{
+      stroke:var(--gold);
+      stroke-width:2.4;
+      fill:none;
+      stroke-dasharray: 400;
+      stroke-dashoffset: 400;
+      animation:draw 1.3s ease forwards 0.9s;
+    }
+    @keyframes draw{
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* responsive */
+    @media (max-width:880px){
+      .card{ grid-template-columns: 1fr; padding:0; }
+      .aside{ order: -1; padding:20px 20px 10px 20px; }
+      .main{ padding:28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="card" role="main" aria-labelledby="invite-title">
+
+      <section class="main" aria-label="Undangan utama">
+        <div class="logo-sigil" aria-hidden="true">
+          <div class="sigil" title="Gunungan">
+            ꦏ
+          </div>
+          <div>
+            <div class="host">Dengan hormat mengundang</div>
+            <div style="font-weight:600;color:var(--muted);font-size:13px;">Keluarga Besar &mdash; Nindya &amp; Rony</div>
+          </div>
+        </div>
+
+        <h1 id="invite-title">Kami menikah — <span class="names" id="names">Nindya Anthea Magnolia Devi &amp; Rony Dwi Cahyono</span></h1>
+
+        <p class="meta" id="meta">
+          Sabtu, 12 Desember 2026 · 10:00 WIB<br>
+          Pendopo Ageng, Yogyakarta
+        </p>
+
+        <div class="cta-row">
+          <button class="btn" id="openDetails">Lihat Detail & Arah</button>
+          <a href="#rsvp" class="btn secondary" role="button" id="rsvpBtn">Konfirmasi Kehadiran</a>
+        </div>
+
+        <div style="margin-top:26px; color:var(--muted); font-size:14px; line-height:1.6;">
+          <p><strong>Catatan:</strong> Busana adat Jawa sangat disarankan. Undangan ini bersifat digital — tunjukkan halaman ini di tempat resepsi.</p>
+        </div>
+
+        <div style="margin-top:24px; display:flex; gap:12px; align-items:center;">
+          <button class="btn" id="playMusic" aria-pressed="false">Putar Musik</button>
+          <small style="color:var(--muted);font-size:13px;">(opsional — gendhing/tembang)</small>
+        </div>
+
+      </section>
+
+      <aside class="aside" aria-labelledby="motif-title">
+
+        <div class="motif-wrap" aria-hidden="true">
+          <!-- Simple stylized gunungan / motif Jawa as inline SVG -->
+          <svg class="motif gunungan" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+            <title>Motif Gunungan</title>
+            <g transform="translate(10,10) scale(0.9)">
+              <path d="M140 10 C170 60 210 90 230 140 C190 150 175 200 150 240 C125 200 110 150 70 140 C90 90 130 60 140 10 Z" fill="#fff0e6" stroke="none"/>
+              <path d="M150 40 C170 70 190 90 200 130 C170 135 160 175 150 200 C140 175 130 135 100 130 C110 90 130 70 150 40 Z"
+                stroke="#D4A857" fill="none" />
+              <!-- decorative lines -->
+              <path d="M150 15 L150 245" stroke="#D4A857" stroke-width="1.6"/>
+              <path d="M130 70 C150 95 170 95 190 70" stroke="#D4A857" stroke-width="1.6" />
+              <path d="M110 110 C150 120 190 110" stroke="#D4A857" stroke-width="1.4" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="detail" id="venue">
+          Pendopo Ageng<br>
+          Jl. Malioboro No.12, Yogyakarta
+        </div>
+
+        <div class="detail">
+          <a href="https://maps.google.com" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:none;">Buka di Google Maps →</a>
+        </div>
+
+        <footer class="note">Sampaikan salam & doa terbaik Anda</footer>
+      </aside>
+
+      <!-- Optional hidden RSVP anchor section -->
+      <div id="rsvp" style="position:absolute; left:-9999px; top:auto;">
+        <!-- Placeholder for deep link support / form integration -->
+      </div>
+    </main>
+  </div>
+
+  <!-- audio element (hidden) -->
+  <audio id="bgMusic" loop preload="none">
+    <!-- Ganti src dengan file musik Anda (mp3/ogg) -->
+    <source src="music/gendhing.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Simple JS to handle animations and petals
+    (function(){
+      const playBtn = document.getElementById('playMusic');
+      const audio = document.getElementById('bgMusic');
+      playBtn.addEventListener('click', async () => {
+        try {
+          if (audio.paused){
+            await audio.play();
+            playBtn.textContent = 'Jeda Musik';
+            playBtn.setAttribute('aria-pressed','true');
+          } else {
+            audio.pause();
+            playBtn.textContent = 'Putar Musik';
+            playBtn.setAttribute('aria-pressed','false');
+          }
+        } catch(e){
+          alert('Pemutaran otomatis diblokir oleh browser. Coba klik lagi.');
+        }
+      });
+
+      // create floating petals periodically
+      function makePetal(){
+        const p = document.createElement('div');
+        p.className = 'petal';
+        const size = 10 + Math.random()*28;
+        p.style.width = size+'px';
+        p.style.height = size+'px';
+        p.style.left = (20 + Math.random()*60) + '%';
+        p.style.bottom = '-10px';
+        p.style.opacity = 0.9 - Math.random()*0.5;
+        const dur = 4200 + Math.random()*3600;
+        p.style.transition = 'transform '+(dur/1000)+'s linear, opacity '+(dur/1000)+'s linear';
+        document.querySelector('.main').appendChild(p);
+
+        // force reflow then animate using CSS keyframes via JS
+        p.animate([
+          { transform: 'translateY(0) rotate(0) translateX(0)', opacity:1 },
+          { transform: 'translateY(-220px) rotate(40deg) translateX(60px)', opacity:0 }
+        ], { duration: dur, easing: 'cubic-bezier(.2,.9,.3,1)' });
+
+        setTimeout(()=> p.remove(), dur+50);
+      }
+
+      // spawn petals slower on mobile
+      const spawnInterval = window.innerWidth < 720 ? 1800 : 1000;
+      setInterval(()=> {
+        if (Math.random() > 0.4) makePetal();
+      }, spawnInterval);
+
+      // RSVP button click: smooth scroll or open modal (simplified)
+      document.getElementById('rsvpBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        // open a simple prompt as placeholder: replace with real form integration
+        const name = prompt('Masukkan nama Anda untuk konfirmasi kehadiran:');
+        if (name){
+          alert('Terima kasih, ' + name + '. Konfirmasi Anda telah diterima (contoh).');
+        }
+      });
+
+      // Open details button: show venue in modal-like manner (simple)
+      document.getElementById('openDetails').addEventListener('click', () => {
+        alert('Detail acara:\nTanggal: Sabtu, 12 Desember 2026\nWaktu: 10:00 WIB\nTempat: Pendopo Ageng, Jl. Malioboro No.12, Yogyakarta');
+      });
+
+      // small accessibility helper: pause audio on visibility change
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && !audio.paused) audio.pause();
+      });
+    })();
+  </script>
+</body>
+</html>
